@@ -64,26 +64,31 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       //formdata
       const formdata = new FormData();
-      //blob
       const blob = await fetch(originalImage.src).then((r) => r.blob());
-      formdata.append("source_image_file", blob);
+      formdata.append("image_file", blob, "image.png");
+
       //api:https://api.slazzer.com/v2.0/remove_image_background
       const response = await fetch(
-        "https://api.slazzer.com/v2.0/remove_image_background",
+        "https://api.remove.bg/v1.0/removebg",
         {
           method: "POST",
-          headers: {
-            "API-KEY": "ef23e231a9084e709eaa58dcc39398b0",
-          },
+          headers: { "X-Api-Key": "PUT YOUR API KEY" },
           body: formdata,
         }
       );
+      console.log("API response:", response);
       const blob_response = await response.blob();
+      console.log("Blob response:", blob_response);
       const url = URL.createObjectURL(blob_response);
       processedImage.src = url;
       processedImage.hidden = false;
+      processedImage.style.border = "2px solid red";
+      processedImage.style.width = "300px";
+      processedImage.style.height = "auto";
       downloadBtn.disabled = false;
+
     } catch (error) {
+      console.error("Error removing background:", error);
     } finally {
       //hide the loading
       loading.style.display = "none";
