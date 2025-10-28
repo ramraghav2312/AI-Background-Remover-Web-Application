@@ -66,8 +66,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const formdata = new FormData();
       const blob = await fetch(originalImage.src).then((r) => r.blob());
       formdata.append("image_file", blob, "image.png");
-
-      //api:https://api.slazzer.com/v2.0/remove_image_background
       const response = await fetch(
         "https://api.remove.bg/v1.0/removebg",
         {
